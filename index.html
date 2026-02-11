@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi niña ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background: linear-gradient(45deg,#ff4e8a,#ff9ecb);
+  font-family: Arial, sans-serif;
+  color:white;
+  text-align:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.caja{
+  background: rgba(0,0,0,0.25);
+  padding:25px;
+  border-radius:15px;
+  width:90%;
+}
+
+h1{
+  font-size:28px;
+}
+
+#contador{
+  margin-top:20px;
+  font-size:20px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="caja">
+<h1>Feliz San Valentín ❤️</h1>
+
+<p>
+Sin importar la distancia, los problemas o las circunstancias,<br>
+siempre haré algo para recordarte que te amo<br>
+y lo importante que eres tú para mí.<br><br>
+Te amo, mi niña ❤️
+</p>
+
+<div id="contador"></div>
+</div>
+
+<script>
+const inicio = new Date("2024-02-15T00:00:00").getTime();
+
+function actualizarContador(){
+  const ahora = new Date().getTime();
+  const diferencia = ahora - inicio;
+
+  const dias = Math.floor(diferencia / (1000*60*60*24));
+  const horas = Math.floor((diferencia / (1000*60*60)) % 24);
+  const minutos = Math.floor((diferencia / (1000*60)) % 60);
+  const segundos = Math.floor((diferencia / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    "Mi amor por ti nació hace:<br>" +
+    dias + " días, " + horas + " horas, " +
+    minutos + " minutos y " + segundos + " segundos ❤️";
+}
+
+setInterval(actualizarContador, 1000);
+actualizarContador();
+</script>
+
+</body>
+</html>
